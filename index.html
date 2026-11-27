@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aukso Barzda - Barber Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Pataisyti favicon nustatymai -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/x-icon" href="./images/favicon/favicon.ico">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="logo-container">
+        <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
+        <div class="header-text">
+            <h1>AUKSO BARZDA</h1>
+            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <ul class="nav-menu">
+        <li><a href="index.html" class="active">Pagrindinis</a></li>
+        <li><a href="apie.html">Apie mus</a></li>
+        <li><a href="galerija.html">Galerija</a></li>
+        <li><a href="anketa.html">Registracija vizitui</a></li>
+    </ul>
+</nav>
+
+<div id="layout-container">
+    <!-- Šoninė juosta (aside) -->
+    <aside class="sidebar">
+        <h3>Darbo laikas</h3>
+        <ul class="info-list">
+            <li>I-V: 09:00 - 20:00</li>
+            <li>VI: 10:00 - 18:00</li>
+            <li>VII: Nedirbame</li>
+        </ul>
+
+        <!-- Ši dėžutė skirta pademonstruoti !important veikimą -->
+        <div class="sidebar-box">
+            <p>Mėnesio pasiūlymas: <strong>Tėvo ir sūnaus kirpimas -15%!</strong></p>
+        </div>
+    </aside>
+
+    <!-- Pagrindinis turinys (main) -->
+    <main class="content-area">
+        <h2>Paslaugų kainoraštis</h2>
+        <p>Mūsų meistrai naudoja tik profesionalią kosmetiką bei aštrius tradicinius skustuvus.</p>
+
+        <!-- Reikalavimas: Lentelė -->
+        <div class="table-scroll" role="region" aria-label="Paslaugų kainoraštis, slinkite horizontaliai" tabindex="0">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Paslauga</th>
+                <th>Trukmė</th>
+                <th>Aprašymas</th>
+                <th>Kaina</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Vyriškas kirpimas</td>
+                <td>45 min.</td>
+                <td>Galvos plovimas, kirpimas mašinėle ir žirklėmis, formavimas</td>
+                <td>25.00 €</td>
+            </tr>
+            <tr>
+                <td>Barzdos modeliavimas</td>
+                <td>30 min.</td>
+                <td>Linijų išskutimas karštu rankšluosčiu, ilgio korekcija, aliejus</td>
+                <td>20.00 €</td>
+            </tr>
+            <tr>
+                <td>Kompleksas (Plaukai + Barzda)</td>
+                <td>75 min.</td>
+                <td>Pilnas kirpimas, barzdos SPA ir modeliavimas</td>
+                <td>40.00 €</td>
+            </tr>
+            <tr>
+                <td>Tradicinis skutimas peiliuku</td>
+                <td>40 min.</td>
+                <td>Karšto rankšluosčio procedūra, skutimas vienašmeniu peiliuku</td>
+                <td>22.00 €</td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </main>
+</div>
+
+<footer id="main-footer"><p>&copy; 2026 Aukso Barzda Barber Shop. Visos teisės saugomos.</p></footer>
+
+</body>
+</html>

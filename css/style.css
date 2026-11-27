@@ -1,0 +1,451 @@
+/* =========================================================
+   1. BAZINIAI IR PAVELDĖJIMO NUSTATYMAI
+   ========================================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #1a1a1a; /* Tamsus Barber fonas */
+    color: #e0e0e0;
+}
+
+/* =========================================================
+   2. REIKALAVIMAS: ID SELEKTORIUS
+   Žymimas su grotelėmis (#). Identifikuoja unikalų elementą.
+   ========================================================= */
+/* =========================================================
+   2. ATNAUJINTAS HEADER IR LOGOTIPAS
+   ========================================================= */
+#main-header {
+    background-color: #111111;
+    color: #c5a059; /* Vintažinis auksas */
+    padding: 20px 15px;
+    border-bottom: 2px solid #c5a059;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.header-logo {
+    flex-shrink: 0;
+    width: 65px;       /* Logotipo plotis (galite koreguoti pagal skonį: 50-80px) */
+    height: auto;      /* Išlaiko natūralias proporcijas */
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.header-text {
+    min-width: 0;
+    text-align: left;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #cccccc;
+    margin: 5px 0 0 0;
+    letter-spacing: 1px;
+}
+
+#main-footer {
+    background-color: #0d0d0d;
+    color: #888888;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 1px solid #333333;
+}
+
+/* =========================================================
+   3. REIKALAVIMAS: KLASĖS (CLASS) SELEKTORIUS
+   Žymimas su tašku (.). Taikomas daugkartiniams komponentams.
+   ========================================================= */
+.subtitle {
+    font-style: italic;
+    font-size: 1rem;
+    color: #cccccc;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+/* Slenka tik lentelė, o ne visas puslapis. */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.table-scroll:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #c5a059;
+    outline-offset: 3px;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background-color: #242424;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid #3d3d3d;
+    padding: 12px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #2e2418;
+    color: #c5a059;
+}
+
+/* =========================================================
+   4. REIKALAVIMAS: ĮPĖDINIO „PALIKUONYS“ (DESCENDANT) SELEKTORIUS
+   Rašomas su tarpu (tėvas vaikas).
+   Stilius taikomas visiems a elementams, esantiems .nav-menu viduje.
+   ========================================================= */
+.nav-menu li a {
+    display: block;
+    min-height: 44px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.sidebar p strong {
+    color: #c5a059;
+}
+
+/* Navigacijos juostos konteineris */
+nav {
+    background-color: #242424;
+    border-bottom: 1px solid #333333;
+}
+
+.nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    background-color: #c5a059;
+    color: #111111;
+}
+
+/* =========================================================
+   5. TURINIO STRUKTŪRA: 2 STULPELIAI (Aside + Main)
+   ========================================================= */
+#layout-container {
+    display: flex;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
+    gap: 25px;
+}
+
+.sidebar {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex: 1; /* Siauresnis stulpelis (šoninė juosta) */
+    background-color: #242424;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #333333;
+}
+
+.content-area {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex: 3; /* Platesnis pagrindinio turinio stulpelis */
+    background-color: #242424;
+    padding: 25px;
+    border-radius: 4px;
+    border: 1px solid #333333;
+}
+
+.info-list, .styled-list {
+    padding-left: 20px;
+}
+
+/* =========================================================
+   6. REIKALAVIMAS: PRASMINGAS `inherit` PANAUDOJIMAS
+
+   Paprastai naršyklės mygtukams (<button>) nustato numatytąjį
+   operacinės sistemos šriftą, nepaveldimą iš <body>.
+   Parašius font-family: inherit, mygtukas priverčiamas perimti
+   šriftą ('Segoe UI') tiesiai iš tėvinio body.
+   IŠTRYNUS šį žodį, šriftas mygtuke pasikeičia į standartinį pilką sisteminį!
+   ========================================================= */
+.btn-submit {
+    min-height: 44px;
+    font-family: inherit; /* Prasmingas inherit pavyzdys */
+    background-color: #c5a059;
+    color: #111111;
+    font-weight: bold;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-reset {
+    min-height: 44px;
+    font-family: inherit; /* Prasmingas inherit pavyzdys */
+    background-color: #444444;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   7. REIKALAVIMAS: PRASMINGAS `!important` PANAUDOJIMAS
+
+   Demonstruojamas kaskadų mechanizmas.
+   Selektorius su ID (#layout-container .sidebar-box) turi didesnį
+   specifiškumą už klasę (.sidebar-box), todėl įprastai tekstas
+   būtų pilkas (#888888).
+   Tačiau taisyklėje su klase prirašytas !important priverstinai
+   permuša stipresnį selektorių ir padaro tekstą auksinį (#c5a059).
+   IŠTRYNUS !important, tekstas ekrane pasikeičia į pilką (#888888)!
+   ========================================================= */
+
+/* Stiprus ID selektorius, bandantis padaryti tekstą pilką */
+#layout-container .sidebar-box {
+    color: #888888;
+}
+
+/* Klasė su !important, kuri laimi prieš stipresnį selektorių */
+.sidebar-box {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #1b1610;
+    border-left: 4px solid #c5a059;
+    color: #c5a059 !important; /* Prasmingas !important pavyzdys */
+}
+
+/* =========================================================
+   8. GALERIJOS IR FORMŲ PAPILDOMI STILIAI
+   ========================================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    min-width: 0;
+    background-color: #1a1a1a;
+    border: 1px solid #3d3d3d;
+    border-radius: 4px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.caption {
+    padding: 10px;
+    font-size: 0.9rem;
+    color: #c5a059;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label, .form-group .label-heading {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #e0e0e0;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1rem;
+    padding: 10px;
+    background-color: #1a1a1a;
+    border: 1px solid #444444;
+    color: #ffffff;
+    border-radius: 3px;
+    font-family: inherit;
+}
+
+.radio-label, .checkbox-label {
+    display: inline-block !important;
+    font-weight: normal !important;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   9. ATSAKYMAS Į EKRANO PLOTĮ (RESPONSIVE DESIGN)
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1 LŪŽIS: Labai dideli ekranai (Full HD, 2K, TV) -> virš 1400px
+   --------------------------------------------------------- */
+@media screen and (min-width: 1400px) {
+    #layout-container {
+        max-width: 1350px; /* Išplečiame turinio plotį */
+    }
+
+    body {
+        font-size: 1.1rem; /* Šiek tiek didesnis skaitomumas dideliame ekrane */
+    }
+
+    .gallery-item img {
+        height: 240px; /* Didesnės nuotraukos */
+    }
+}
+
+/* ---------------------------------------------------------
+   2 LŪŽIS: Nešiojami kompiuteriai ir mažesni ekranai -> iki 1024px
+   --------------------------------------------------------- */
+@media screen and (max-width: 1024px) {
+    #layout-container {
+        gap: 15px;
+        padding: 0 10px;
+    }
+
+    /* Galerija: vietoje 3 stulpelių darome 2 stulpelius */
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------------------------------------------------------
+   3 LŪŽIS: Planšetiniai kompiuteriai (Tablets) -> iki 768px
+   --------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+    /* 2 stulpelių struktūra virsta vienu vertikaliu stulpeliu */
+    #layout-container {
+        flex-direction: column;
+        margin: 15px auto;
+    }
+
+    .sidebar, .content-area {
+        width: 100%;
+        flex: none; /* Atjungiame fiksuotas flex proporcijas */
+    }
+
+    /* Meniu mygtukai persirikiuoja, jei netelpa į vieną eilutę */
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .nav-menu li a {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   4 LŪŽIS: Mobilieji telefonai (Smartphones) -> iki 480px
+   --------------------------------------------------------- */
+@media screen and (max-width: 480px) {
+    #main-header h1 {
+        font-size: 1.5rem; /* Sumažiname antraštę, kad tilptų mažame ekrane */
+    }
+
+    /* Meniu punktai išsidėsto vienas po kito per visą plotį */
+    .nav-menu {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 10px;
+    }
+
+    .nav-menu li {
+        text-align: center;
+    }
+
+    .nav-menu li a {
+        display: block;
+        width: 100%;
+    }
+
+    /* Galerija: 1 stulpelis (viena nuotrauka per visą plotį) */
+    .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Formos mygtukai išsitempia per visą ekrano plotį patogiam paspaudimui */
+    .btn-submit, .btn-reset {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .sidebar, .content-area {
+        padding: 16px;
+    }
+
+    .data-table th, .data-table td {
+        padding: 8px 5px;
+        font-size: 0.85rem;
+    }
+
+    .logo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
+    .header-logo {
+        width: 50px;
+    }
+
+    .header-text h1 {
+        font-size: 1.6rem;
+    }
+}

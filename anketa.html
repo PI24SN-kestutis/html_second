@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aukso Barzda - Barber Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="logo-container">
+        <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
+        <div class="header-text">
+            <h1>AUKSO BARZDA</h1>
+            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <ul class="nav-menu">
+        <li><a href="index.html">Pagrindinis</a></li>
+        <li><a href="apie.html">Apie mus</a></li>
+        <li><a href="galerija.html">Galerija</a></li>
+        <li><a href="anketa.html" class="active">Registracija vizitui</a></li>
+    </ul>
+</nav>
+
+<div id="layout-container">
+    <aside class="sidebar">
+        <h3>Svarbi informacija</h3>
+        <p>Vėluojant daugiau nei 15 min., vizitas gali būti perkeltas. Prašome atvykti 5 min. anksčiau.</p>
+    </aside>
+
+    <main class="content-area">
+        <h2>Registracija vizitui internetu</h2>
+        <form action="mailto:barber@gelezinebarzda.lt" method="post" enctype="text/plain" class="order-form">
+
+            <!-- Teksto laukas -->
+            <div class="form-group">
+                <label for="vardas">Jūsų Vardas ir Pavardė:</label>
+                <input type="text" id="vardas" name="vardas" required placeholder="Jonas Jonaitis">
+            </div>
+
+            <!-- El. paštas -->
+            <div class="form-group">
+                <label for="elpastas">El. paštas (patvirtinimui):</label>
+                <input type="email" id="elpastas" name="elpastas" required placeholder="jonas@pastas.lt">
+            </div>
+
+            <!-- Telefonas -->
+            <div class="form-group">
+                <label for="telefonas">Telefono numeris:</label>
+                <input type="tel" id="telefonas" name="telefonas" required placeholder="+370 600 00000">
+            </div>
+
+            <!-- Data -->
+            <div class="form-group">
+                <label for="data">Pageidaujama vizito data:</label>
+                <input type="date" id="data" name="data" required>
+            </div>
+
+            <!-- Skaičius -->
+            <div class="form-group">
+                <label for="asmenys">Asmenų skaičius (pvz., su sūnumi):</label>
+                <input type="number" id="asmenys" name="asmenys" min="1" max="3" value="1">
+            </div>
+
+            <!-- Pasirinkimo sąrašas (select) -->
+            <div class="form-group">
+                <label for="paslauga">Pasirinkite paslaugą:</label>
+                <select id="paslauga" name="paslauga">
+                    <option value="kirpimas">Vyriškas kirpimas (25 €)</option>
+                    <option value="barzda">Barzdos modeliavimas (20 €)</option>
+                    <option value="kompleksas">Kompleksas: Kirpimas + Barzda (40 €)</option>
+                    <option value="skutimas">Tradicinis skutimas peiliuku (22 €)</option>
+                </select>
+            </div>
+
+            <!-- Radio pasirinkimai -->
+            <div class="form-group">
+                <span class="label-heading">Pasirinkite meistrą:</span>
+                <label class="radio-label">
+                    <input type="radio" name="meistras" value="tomas" checked> Tomas (Senior Barber)
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="meistras" value="lukas"> Lukas (Barber)
+                </label>
+            </div>
+
+            <!-- Checkbox -->
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="sutikimas" required> Sutinku su vizitų atšaukimo taisyklėmis
+                </label>
+            </div>
+
+            <!-- Mygtukai (su inherit) -->
+            <div class="form-group">
+                <button type="submit" class="btn-submit">Patvirtinti registraciją</button>
+                <button type="reset" class="btn-reset">Išvalyti laukus</button>
+            </div>
+
+        </form>
+    </main>
+</div>
+
+<footer id="main-footer"><p>&copy; 2026 Aukso Barzda Barber Shop. Visos teisės saugomos.</p></footer>
+
+</body>
+</html>
